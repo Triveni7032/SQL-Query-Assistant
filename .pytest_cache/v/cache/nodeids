@@ -1,0 +1,14 @@
+[
+  "test_sql_validator.py::test_delete_query_is_blocked",
+  "test_sql_validator.py::test_drop_query_is_blocked",
+  "test_sql_validator.py::test_empty_query_is_blocked",
+  "test_sql_validator.py::test_large_limit_is_capped",
+  "test_sql_validator.py::test_limit_is_added",
+  "test_sql_validator.py::test_multiple_statements_are_blocked",
+  "test_sql_validator.py::test_role_based_table_restriction",
+  "test_sql_validator.py::test_sql_comments_are_blocked",
+  "test_sql_validator.py::test_unknown_table_is_blocked",
+  "test_sql_validator.py::test_update_query_is_blocked",
+  "test_sql_validator.py::test_valid_join_query",
+  "test_sql_validator.py::test_valid_select_query"
+]

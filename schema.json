@@ -1,0 +1,40 @@
+{
+  "dialect": "sqlite",
+  "tables": {
+    "customers": {
+      "columns": {
+        "customer_id": "INTEGER PRIMARY KEY",
+        "name": "TEXT",
+        "email": "TEXT",
+        "signup_date": "DATE",
+        "region": "TEXT"
+      }
+    },
+    "orders": {
+      "columns": {
+        "order_id": "INTEGER PRIMARY KEY",
+        "customer_id": "INTEGER (FK -> customers.customer_id)",
+        "order_date": "DATE",
+        "status": "TEXT (one of: completed, pending, cancelled, refunded)",
+        "total_amount": "NUMERIC"
+      }
+    },
+    "order_items": {
+      "columns": {
+        "item_id": "INTEGER PRIMARY KEY",
+        "order_id": "INTEGER (FK -> orders.order_id)",
+        "product_id": "INTEGER (FK -> products.product_id)",
+        "quantity": "INTEGER",
+        "unit_price": "NUMERIC"
+      }
+    },
+    "products": {
+      "columns": {
+        "product_id": "INTEGER PRIMARY KEY",
+        "product_name": "TEXT",
+        "category": "TEXT",
+        "price": "NUMERIC"
+      }
+    }
+  }
+}

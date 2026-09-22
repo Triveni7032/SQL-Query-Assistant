@@ -1,0 +1,22 @@
+[
+  {
+    "question": "Show me the top 10 customers by total revenue",
+    "sql": "SELECT c.name, SUM(o.total_amount) AS revenue FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.status = 'completed' GROUP BY c.name ORDER BY revenue DESC LIMIT 10;"
+  },
+  {
+    "question": "List all orders placed in the last 30 days",
+    "sql": "SELECT o.order_id, c.name, o.order_date, o.total_amount FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= date('now', '-30 days') ORDER BY o.order_date DESC LIMIT 1000;"
+  },
+  {
+    "question": "What are the top 5 product categories by revenue?",
+    "sql": "SELECT p.category, SUM(oi.quantity * oi.unit_price) AS revenue FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY p.category ORDER BY revenue DESC LIMIT 5;"
+  },
+  {
+    "question": "How many customers signed up from each region?",
+    "sql": "SELECT region, COUNT(*) AS customer_count FROM customers GROUP BY region ORDER BY customer_count DESC LIMIT 1000;"
+  },
+  {
+    "question": "Show monthly revenue for completed orders this year",
+    "sql": "SELECT strftime('%Y-%m', order_date) AS month, SUM(total_amount) AS revenue FROM orders WHERE status = 'completed' AND strftime('%Y', order_date) = strftime('%Y', 'now') GROUP BY month ORDER BY month LIMIT 1000;"
+  }
+]
