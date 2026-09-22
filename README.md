@@ -469,4 +469,3 @@ Role: Backend Developer
 Skills: Python | SQL | FastAPI | SQLite | SQLGlot | Pytest | Git | GitHub
 
 
-**One important thing:** README lo `12 passed` and the architecture are accurate based on what we tested. The actual Claude `/ask` end-to-end call still requires your Anthropic API key; don't put that key anywhere in this README or GitHub.
